@@ -48,6 +48,7 @@ PORT=3003
 ```
 npm install
 npm start     # start the server (port 3003 by default)
+npm run start:test  # start in test mode (enables /api/testing/reset for E2E tests)
 npm run dev   # start with --watch
 npm test      # run all tests (Vitest + Supertest), 36 tests
 npm run lint  # ESLint
