@@ -1,0 +1,1 @@
+import test from 'node:test';import assert from 'node:assert';import React from 'react';import {renderToString} from 'react-dom/server';import Todo from './Todo.js';test('renders todo text',()=>{const html=renderToString(React.createElement(Todo,{todo:{text:'Write tests',done:false},onDelete:()=>{},onToggle:()=>{}}));assert.match(html,/Write tests/)})
