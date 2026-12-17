@@ -1,0 +1,19 @@
+{
+  "notes": [
+    {
+      "id": "1",
+      "content": "HTML is easy"
+    },
+    {
+      "id": "2",
+      "content": "Browser can execute only JavaScript"
+    }
+  ],
+  "persons": [
+    {
+      "id": "1",
+      "name": "Arto Hellas",
+      "number": "040-123456"
+    }
+  ]
+}
