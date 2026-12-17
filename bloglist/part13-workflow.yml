@@ -1,0 +1,49 @@
+name: Part 13 Relational databases
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'bloglist/**'
+      - '.github/workflows/part13.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'bloglist/**'
+      - '.github/workflows/part13.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bloglist
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: bloglist
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install dependencies
+        run: npm install
+      - name: Test (in-memory SQLite)
+        run: npm test
+      - name: Smoke test against PostgreSQL (migrations + startup)
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/bloglist
+          PORT: 3001
+        run: |
+          node index.js &
+          sleep 5
+          curl -f http://localhost:3001/api/blogs
+          curl -f http://localhost:3001/api/authors
