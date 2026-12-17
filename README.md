@@ -16,10 +16,10 @@ My solutions for the University of Helsinki Full Stack Open course.
 
 - part4/bloglist - exercises 4.1-4.23: blog list backend (Node.js + Express + Mongoose + MongoDB) with Vitest/Supertest tests, user administration and token authentication. Run `npm test` in part4/bloglist (needs a test MongoDB, see part4/bloglist/README.md).
 
-## Part 5
+## Part 8
 
-- 博客前端：`part5/bloglist-frontend`（登录、创建博客、点赞、删除、按点赞数排序，React Router 路由，Material UI 样式）
-- 端到端测试：`part5/bloglist-e2e`（Playwright）
-- 后端补充：`part4/bloglist` 增加测试模式启动脚本与仅测试模式可用的数据库重置接口 `POST /api/testing/reset`；新建博客接口返回填充了创建者信息的博客
+- part8 - exercises 8.1-8.26: GraphQL library application. Apollo Server backend (library-backend, MongoDB/Mongoose with in-memory fallback, JWT auth, bookAdded subscription over WebSocket) and React + Apollo Client frontend (library-frontend). See part8/README.md.
 
-测试：前端组件测试 6 个通过、后端测试 36 个通过、端到端测试 8 个通过，前后端 ESLint 均干净。
+## Part 9
+
+- part9 - exercises 9.1-9.30: TypeScript. BMI/exercise calculator API, Patientor backend and frontend, flight diary backend and frontend. See part9/README.md.
