@@ -1,0 +1,9 @@
+services:
+  phonebook:
+    build:
+      context: ../../part3/phonebook
+      dockerfile: dev.Dockerfile
+    volumes:
+      - ../../part3/phonebook:/usr/src/app
+    ports:
+      - "3001:3001"

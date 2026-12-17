@@ -1,0 +1,1 @@
+12.3: A registry stores and distributes images (e.g. Docker Hub); docker push/pull move images between local storage and a registry.

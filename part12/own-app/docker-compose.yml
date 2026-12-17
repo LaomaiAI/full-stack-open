@@ -1,0 +1,8 @@
+services:
+  phonebook:
+    build:
+      context: ../../part3/phonebook
+    ports:
+      - "8081:3001"
+    environment:
+      - PORT=3001

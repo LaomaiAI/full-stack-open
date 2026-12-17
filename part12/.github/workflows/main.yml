@@ -1,0 +1,16 @@
+name: Part 12 tests
+on: [push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Backend tests
+        working-directory: part12/todo-app/todo-backend
+        run: npm test
+      - name: Build production stack
+        working-directory: part12/todo-app
+        run: docker compose build

@@ -1,0 +1,1 @@
+12.4: Volumes persist data outside the container lifecycle and can be shared between containers; bind mounts map a host path into the container for development.

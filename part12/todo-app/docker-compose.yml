@@ -1,0 +1,33 @@
+services:
+  nginx:
+    build: ./nginx
+    ports:
+      - "8080:80"
+    depends_on:
+      - todo-frontend
+      - todo-backend
+  todo-frontend:
+    build:
+      context: ./todo-frontend
+      args:
+        VITE_BACKEND_URL: /api
+  todo-backend:
+    build: ./todo-backend
+    environment:
+      - PORT=3000
+      - REDIS_URL=redis://redis:6379
+      - MONGO_URL=mongodb://mongo:27017/todos
+    depends_on:
+      - redis
+      - mongo
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis-data:/data
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+volumes:
+  redis-data:
+  mongo-data:

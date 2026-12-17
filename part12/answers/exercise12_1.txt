@@ -1,0 +1,1 @@
+12.1: Containers share the host kernel and are isolated processes; virtual machines emulate hardware and run a full guest OS, so containers start faster and use fewer resources.
