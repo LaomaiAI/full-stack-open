@@ -34,3 +34,10 @@ My solutions for the University of Helsinki Full Stack Open course.
 - [todo-app](https://github.com/LaomaiAI/full-stack-open/tree/main/todo-app) - exercises 12.5-12.21, Dockerized todo frontend/backend with nginx and docker-compose
 - [todo-tests](https://github.com/LaomaiAI/full-stack-open/tree/main/todo-tests) - exercise 12.21 tests
 - [part12/own-app](https://github.com/LaomaiAI/full-stack-open/tree/main/part12/own-app) - exercise 12.22 own application containerized
+
+
+## Part 10 React Native
+
+Published application: https://expo.dev/accounts/laomaiais-team/projects/rate-repository-app
+
+![Expo QR code](part10/expo-qr.png)

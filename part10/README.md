@@ -59,3 +59,8 @@ ESLint + Jest. Jest renders components through the host-element stand-ins in
 - The provided `rate-repository-api` backend is not vendored here; without it
   running, lists are empty but lint/tests still pass.
 - No own-work / reflective writing exercises exist in this part.
+
+
+Published application: https://expo.dev/accounts/laomaiais-team/projects/rate-repository-app
+
+![Expo QR code](expo-qr.png)

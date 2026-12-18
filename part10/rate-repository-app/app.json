@@ -5,10 +5,27 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "splash": { "resizeMode": "contain", "backgroundColor": "#ffffff" },
-    "ios": { "supportsTablet": true },
-    "android": { "adaptiveIcon": { "backgroundColor": "#ffffff" } },
-    "web": { "bundler": "metro" },
-    "extra": { "apolloUri": "http://localhost:5000/graphql" }
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "extra": {
+      "apolloUri": "http://localhost:5000/graphql",
+      "eas": {
+        "projectId": "18023706-a6f8-4fa6-8eea-7d5aa6f374c9"
+      }
+    },
+    "owner": "laomaiais-team"
   }
 }
