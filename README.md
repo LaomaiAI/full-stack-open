@@ -16,6 +16,10 @@ My solutions for the University of Helsinki Full Stack Open course.
 
 - part4/bloglist - exercises 4.1-4.23: blog list backend (Node.js + Express + Mongoose + MongoDB) with Vitest/Supertest tests, user administration and token authentication. Run `npm test` in part4/bloglist (needs a test MongoDB, see part4/bloglist/README.md).
 
+## Part 6
+
+- part6 - exercises 6.1-6.24: advanced state management. unicafe-redux (6.1-6.2, Redux Toolkit), redux-anecdotes (6.3-6.19, Redux Toolkit + json-server backend, filter and notification reducers, async thunks), query-anecdotes (6.20-6.24, TanStack Query + useReducer/Context notification, validating backend). See part6/README.md.
+
 ## Part 8
 
 - part8 - exercises 8.1-8.26: GraphQL library application. Apollo Server backend (library-backend, MongoDB/Mongoose with in-memory fallback, JWT auth, bookAdded subscription over WebSocket) and React + Apollo Client frontend (library-frontend). See part8/README.md.
@@ -23,3 +27,10 @@ My solutions for the University of Helsinki Full Stack Open course.
 ## Part 9
 
 - part9 - exercises 9.1-9.30: TypeScript. BMI/exercise calculator API, Patientor backend and frontend, flight diary backend and frontend. See part9/README.md.
+
+## Part 12 Containers
+
+- [answers](https://github.com/LaomaiAI/full-stack-open/tree/main/answers) - exercises 12.1-12.4
+- [todo-app](https://github.com/LaomaiAI/full-stack-open/tree/main/todo-app) - exercises 12.5-12.21, Dockerized todo frontend/backend with nginx and docker-compose
+- [todo-tests](https://github.com/LaomaiAI/full-stack-open/tree/main/todo-tests) - exercise 12.21 tests
+- [part12/own-app](https://github.com/LaomaiAI/full-stack-open/tree/main/part12/own-app) - exercise 12.22 own application containerized
