@@ -18,3 +18,23 @@ full-stack-open-pokedex example project in `pokedex/`:
 
 Verified locally: `npm run eslint`, `npm test` (7 passed) and
 `npm run build` pass. E2E tests need network access to pokeapi.co.
+
+## Exercises 11.10-11.24 (prepared locally, external steps pending)
+
+- `pokedex/fly.toml` + `pokedex/Dockerfile` + `.dockerignore` - Fly.io
+  deployment config for app `laomaiai-pokedex` (region sin, port 8080,
+  `/health` check). `app.js` serves `dist/`, `/health` JSON endpoint and
+  SPA fallback.
+- `/.github/workflows/pipeline.yml` (mirrored in
+  `pokedex/.github/workflows/`) - on PR: lint, build, unit tests, e2e.
+  On push to main additionally: patch version bump + git tag + push
+  `[skip ci]`, `flyctl deploy --remote-only`, health check of
+  https://laomaiai-pokedex.fly.dev/health with retries, rollback to the
+  previous Fly release if the health check fails, Telegram notification
+  (secrets `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`) and Discord
+  notification (secret `DISCORD_WEBHOOK`). Deploy uses secret
+  `FLY_API_TOKEN`. No real tokens in the repository.
+- External steps still needed: create the Fly.io app, add the four
+  GitHub Actions secrets, push, verify the pipeline run and the live
+  URL, then submit exercises on courses.mooc.fi (feedback exercise is
+  the student's own writing).
