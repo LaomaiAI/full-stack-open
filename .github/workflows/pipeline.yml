@@ -1,32 +1,130 @@
 name: Deployment pipeline
+
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+    paths: ['part11/**', '.github/workflows/pipeline.yml']
   pull_request:
-    branches:
-      - main
+    branches: [main]
     types: [opened, synchronize]
+    paths: ['part11/**', '.github/workflows/pipeline.yml']
+
+permissions:
+  contents: write
+
 jobs:
-  simple_deployment_pipeline:
+  deployment_pipeline:
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: part11/pokedex
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: npm
+          cache-dependency-path: part11/pokedex/package-lock.json
+
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+
       - name: Check style
         run: npm run eslint
+
       - name: Build
         run: npm run build
+
       - name: Test
         run: npm test
+
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
+
       - name: E2E tests
         run: npm run test:e2e
+
+      # ---- everything below only on push to main ----
+      - name: Bump version and tag
+        if: github.event_name == 'push'
+        id: version
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          NEW_VERSION=$(npm version patch --no-git-tag-version)
+          echo "version=$NEW_VERSION" >> "$GITHUB_OUTPUT"
+          git add package.json package-lock.json
+          git commit -m "Bump version to $NEW_VERSION [skip ci]"
+          git tag "$NEW_VERSION"
+          git push origin HEAD:main --tags
+
+      - name: Set up flyctl
+        if: github.event_name == 'push'
+        uses: superfly/flyctl-actions/setup-flyctl@master
+
+      - name: Deploy to Fly.io
+        if: github.event_name == 'push'
+        id: deploy
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        run: flyctl deploy --remote-only --app laomaiai-pokedex
+
+      - name: Health check deployed app
+        if: github.event_name == 'push'
+        id: health
+        run: |
+          for i in $(seq 1 12); do
+            if curl -fsS https://laomaiai-pokedex.fly.dev/health; then
+              echo "health check passed"
+              exit 0
+            fi
+            echo "attempt $i failed, retrying in 10s"
+            sleep 10
+          done
+          echo "health check failed"
+          exit 1
+
+      - name: Roll back on failed health check
+        if: github.event_name == 'push' && failure() && steps.deploy.outcome == 'success'
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        run: |
+          PREV=$(flyctl releases --app laomaiai-pokedex --json | python3 -c "import json,sys; rs=json.load(sys.stdin); print(rs[1]['Version'] if len(rs)>1 else '')")
+          if [ -n "$PREV" ]; then
+            flyctl releases rollback "$PREV" --app laomaiai-pokedex --yes
+          fi
+
+      - name: Notify Telegram
+        if: always() && github.event_name == 'push'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          STATUS: ${{ job.status }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "Telegram secrets not set, skipping"
+            exit 0
+          fi
+          TEXT="Pokedex pipeline $STATUS, version $VERSION, commit ${{ github.sha }} https://laomaiai-pokedex.fly.dev"
+          curl -fsS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -d chat_id="$TELEGRAM_CHAT_ID" \
+            --data-urlencode text="$TEXT"
+
+      - name: Notify Discord
+        if: always() && github.event_name == 'push'
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          STATUS: ${{ job.status }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK" ]; then
+            echo "Discord webhook secret not set, skipping"
+            exit 0
+          fi
+          curl -fsS -X POST "$DISCORD_WEBHOOK" \
+            -H "Content-Type: application/json" \
+            -d "{\"content\": \"Pokedex pipeline $STATUS, version $VERSION, commit ${{ github.sha }} https://laomaiai-pokedex.fly.dev\"}"
