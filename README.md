@@ -41,3 +41,7 @@ My solutions for the University of Helsinki Full Stack Open course.
 Published application: https://expo.dev/accounts/laomaiais-team/projects/rate-repository-app
 
 ![Expo QR code](part10/expo-qr.png)
+
+## Part 11 CI/CD
+- Deployed pokedex: https://laomaiai-pokedex.fly.dev
+- Application repository (exercises 11.21-11.22): https://github.com/LaomaiAI/pokedex-cicd
