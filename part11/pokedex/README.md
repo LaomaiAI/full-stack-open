@@ -16,3 +16,4 @@ Start by running `npm install` inside the project folder
 
 deploy retry
 org token retry
+v3 token retry
